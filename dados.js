@@ -8,9 +8,9 @@ perfis:{
    sobre:"Técnico agrícola · @higorlaus.agro · dia a dia na roça, café e produtividade.",
    funcao:"Editor de vídeo e estrategista",
    obs:"Acordado que também serei filmmaker (ainda não começou na prática). Talvez eu cuide do Instagram, conforme a demanda e a definição do estilo. Na primeira reunião ficou falado que Higor vai me passar o acesso."},
- uilis:{nome:"Uilis Denardi",foto:"uilis",tipo:"Perfil individual",selo:"Não fechado",
+ uilis:{nome:"Uilis Denardi",foto:"uilis",tipo:"Perfil individual",selo:"Aguardando retorno",
    sobre:"CEO do Grupo Denardi · @uilisdenardi · mentalidade e negócios.",
-   funcao:"Se fechar: só editor de vídeo (já tem filmmaker\u00a0-\u00a0Hudson)",
+   funcao:"Aguardando o feedback e a segunda reunião. A intenção é fechar como editor de vídeo (já tem filmmaker\u00a0-\u00a0Hudson).",
    obs:"Na reunião, contei que Higor me contratou também para o perfil individual, e Uilis pediu um vídeo teste. Enviei, ele disse que gostou, e eu sugeri postar: visualizou, não respondeu e não postou. Higor me contou que Uilis achou o vídeo muito poluído e que não se identificou com o estilo. Por enquanto, não fechamos o acordo."},
  parceria:{nome:"Uilis + Higor Laus",foto:"parceria",tipo:"Projeto de parceria",selo:"Ativo",
    sobre:"Conteúdo publicado em colaboração nos dois perfis. Lançamento a partir de 01/01/2027.",funcao:"Editor e estrategista",obs:""}
@@ -41,7 +41,7 @@ videos:[
  {p:"parceria",t:"Corte: o programa é uma máquina",tipo:"Reel",data:"31/12/2026",sit:"Aguardando postagem",orig:"https://github.com/schmoorsamuel2-art/painel-samuel/releases/download/originais/projeto-04-corte-resistencia-v6.mp4",arq:"videos/projeto-04-corte-resistencia-v6.mp4",leg:"\"Não presta, não presta.\" E agora está todo mundo querendo. 🚀\n\nToda mudança gera resistência. A que mudança você ainda resiste? Comenta aqui embaixo. 👇\n\n@uilisdenardi @higorlaus.agro\n\n#mentalidade #mudanca #gestao #agro"+CRED}
 ],
 estilos:{
- higor:{titulo:"Estilo Higor Laus",nota:"Aplicado quando o pedido é \"estilo Igor\".",itens:[
+higor:{refs:[["Perfil dele · caixinha","https://www.instagram.com/higorlaus.agro/","higor-calor"], ["Perfil dele · clones","https://www.instagram.com/higorlaus.agro/","higor-clones"], ["Reel do estilo Higor", "https://www.instagram.com/reel/DhO-Qs6tUfT/", "higor"], ["Referência da legenda", "https://www.instagram.com/reel/DhVb2octzc9/", "legenda"]],titulo:"Estilo Higor Laus",nota:"Aplicado quando o pedido é \"estilo Igor\".",itens:[
   "Edição simples e bem feita. Poucas palavras grandes.",
   "Legenda branca, palavra por palavra, palavra importante maior, sombra leve.",
   "Gancho em preto e branco só nos cortes, nunca no vídeo completo.",
@@ -49,14 +49,14 @@ estilos:{
   "Iluminação original, sem filtro por conta própria.",
   "Texto puro, sem balão. Nada de desenho que não seja do assunto.",
   "Vídeo longo: completo + 2 ou 3 cortes."]},
- uilis:{titulo:"Estilo Uilis (Pablo Marçal)",nota:"Aplicado quando o pedido é \"estilo Marçal\".",itens:[
+uilis:{refs:[["Stories do workshop (Método IP)","https://www.instagram.com/pablomarcal1/","workshop"], ["Pablo Marçal · legenda verde", "https://www.instagram.com/pablomarcal1/", "marcal1"], ["Pablo Marçal · legenda dourada", "https://www.instagram.com/pablomarcal1/", "marcal2"]],titulo:"Estilo Uilis (Pablo Marçal)",nota:"Aplicado quando o pedido é \"estilo Marçal\".",itens:[
   "Legenda palavra a palavra e itálico serifado.",
   "Palavra gigante atrás da pessoa e cartões de tela cheia com desenhos do assunto.",
   "Quantidade decidida pelo contexto: selfie no carro pede edição leve.",
   "Cada vídeo com paleta, desenhos e final próprios.",
   "Na dúvida, tirar o efeito.",
   "Retorno do vídeo teste (contado por Higor): muito poluído, não era o estilo dele."]},
- parceria:{titulo:"Estilo do projeto de parceria",nota:"G4 (clean) + estilo Higor + Marçal na medida.",itens:[
+parceria:{refs:[["Reel G4 (visual limpo)", "https://www.instagram.com/reel/DhgofiRs8DL/", "g4"], ["Reel do estilo Higor", "https://www.instagram.com/reel/DhO-Qs6tUfT/", "higor"]],titulo:"Estilo do projeto de parceria",nota:"G4 (clean) + estilo Higor + Marçal na medida.",itens:[
   "Base clean, com cara de autoridade; efeito só nos pontos altos.",
   "Cada vídeo é analisado: cenário, fundo, fala, paleta própria.",
   "Frase sempre completa: cortar só nas pausas.",

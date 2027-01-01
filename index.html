@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Samuel · Gestão de Instagram</title>
+<title>App com a sua paleta</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="Painel de controle de produção de vídeos, em formato de planilha, com abas por perfil, tabelas de vídeos, capas, legendas para copiar e player para assistir."><style>
 :root{--f:#0e1628;--c:#17223a;--l:#1c2944;--o:#d8b878;--t:#edf1f7;--v:#5f7a9d;--m:#9fadc4;--g:#2a3956;--a:#efe8da}
@@ -99,7 +99,7 @@ header i{font-style:normal}h1,h2,h3,h4,b,.item b,.vids td:nth-child(3){text-wrap
 .selo,button,.bx,nav a,.dt{white-space:nowrap}
 @media(max-width:700px){
  header p span{display:block}header p i{display:none}
- nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible;padding:8px 0}
+ nav{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;overflow:visible;padding:8px 0}
  nav a{justify-content:center;gap:5px;padding:8px 4px;font-size:12px;border:1px solid var(--g)}nav a.on{border-color:var(--v)}nav svg.i{width:15px;height:15px}
  h2{font-size:15px;letter-spacing:.5px}
  .topo{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.topo>img:not(.oficial){width:78px;height:78px}.topo>div{display:contents}.topo h1{align-self:center;font-size:25px}.topo p,.topo .selo{grid-column:1/-1;justify-self:start}.topo p{font-size:14px;margin:6px 0 2px}.topo .oficial{grid-column:1/-1}.topo .oficial~div h1{grid-column:1/-1}
@@ -118,9 +118,59 @@ header i{font-style:normal}h1,h2,h3,h4,b,.item b,.vids td:nth-child(3){text-wrap
  .item>div>b{display:inline-block}
  .item{gap:10px}.item button{padding:7px 10px}.dia{padding:14px}
 }
+.escolha{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.escolha button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;background:var(--c);color:var(--m);border:1px solid var(--g);border-radius:18px;white-space:normal;font-size:14px}
+.escolha img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}.escolha button.on{color:var(--t);border-color:#d8b878;background:var(--l)}.escolha button.on img{border-color:#d8b878}
+.est{background:var(--c);border:1px solid var(--g);border-radius:22px;padding:22px;margin-bottom:14px}
+.est-topo{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--g)}.est-topo img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #d8b878;flex:none}.est-topo h3{font-size:24px}.est-topo p{color:var(--m);margin-top:6px;font-size:14px}
+.est h4{color:#d8b878;margin:22px 0 12px}
+.refs{display:flex;gap:16px;justify-content:center}.refs figure{flex:0 1 250px;min-width:0}.refs video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid #5f7a9d;border-radius:18px;cursor:pointer}.refs figcaption{font-size:13px;color:var(--m);margin-top:8px;text-align:center;text-wrap:balance}.dica{display:block;text-align:center;margin-top:10px}
+.regras{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;list-style:none}.regras li{display:flex;gap:12px;align-items:center;margin:0;padding:14px;background:var(--f);border-radius:14px;font-size:14px}.regras li svg.i{width:38px;height:38px;padding:8px;border-radius:12px;background:#5f7a9d33;color:#d8b878}
+@media(max-width:700px){.escolha{gap:6px}.escolha button{padding:10px 4px;font-size:12px}.escolha img{width:50px;height:50px}.est{padding:14px}.est-topo h3{font-size:19px}.est-topo img{width:56px;height:56px}
+ .refs{flex-wrap:wrap;gap:10px}.refs figure{flex:0 0 calc(50% - 5px)}.regras{grid-template-columns:1fr}}
+:root{--raio:18px}
+header,nav{background:var(--c)}
+.cesq,.dia,.card,.aviso,.fb,.colab{border-radius:22px}.kpi{background:none;gap:14px}.kpi div{background:var(--a);border:0!important;border-radius:22px}table{border-radius:18px}button,.bx{border-radius:30px}.cgrid button{border-radius:50px}
+nav a.on{background:var(--v);color:#fff}.card{border-top:4px solid var(--v)}.colab{border-color:var(--v)}.aviso{border-left:4px solid var(--v)}
+@media(min-width:901px){
+ .w{max-width:1340px;display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:22px;padding:20px 20px 60px;align-items:start}
+ header{grid-column:1;grid-row:1;flex-direction:column;text-align:center;border-radius:22px 22px 0 0;padding:26px 14px 10px}header h1{font-size:28px}header p{font-size:10px;letter-spacing:.5px}header p span{display:block}header p i{display:none}
+ nav{grid-column:1;grid-row:2;position:sticky;top:12px;flex-direction:column;border:0;border-radius:0 0 22px 22px;padding:10px 12px 18px;overflow:visible}nav a{border-radius:14px;padding:12px 14px}
+ #cal,main{grid-column:2}#cal{grid-row:1/span 2;margin:0}#cal.off{display:none}main{grid-row:3;min-width:0}#cal.off+main{grid-row:1/span 3}
+ .cbox{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.cgrid button{min-height:46px;border-radius:14px}
+ 
+ table.vids{display:block;background:none;overflow:visible}.vids thead{display:none}
+ .vids tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .vids tr{display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--c);border:1px solid var(--g);border-radius:var(--raio)}
+ .vids td{display:block;border:0;padding:0;text-align:left;background:none!important;white-space:normal;width:auto}
+ .vids td.n,.vids td.tp,.vids td.data{display:none}.vids .mini{width:100%;height:auto;aspect-ratio:9/16}
+ .vids td:nth-child(3){flex:1;font-size:14px}.vids td.cli{font-size:12px;color:var(--m)}
+ .vids td.ac{display:flex;flex-wrap:wrap;gap:6px}.vids button.s,.vids .bx{margin:0}}
+@media(max-width:700px){header{background:transparent}nav{background:transparent}nav a{background:var(--c)}nav a.on{background:var(--v)}.kpi{gap:8px}}
+/* uma cor por assunto, sem alternar:
+   números = dourado · perfis e colaboração = areia · vídeos = azul claro · informações do perfil = dourado */
+nav a.on{box-shadow:inset 3px 0 0 #d8b878}nav a.on svg.i{color:#efe8da}
+header{border-bottom:1px solid #d8b87855}
+h2{position:relative;padding-bottom:10px}main h2::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:2px;border-radius:2px;background:#d8b878}
+.kpi div{box-shadow:inset 0 -3px 0 #d8b878}
+.card,.colab{border:1px solid #efe8da40;border-top:3px solid #efe8da}.card img{border-color:#efe8da}
+.vids tr{border-bottom:3px solid #5f7a9d}
+.avisos .aviso{border-left:3px solid #d8b878}
+th{color:#efe8da;border-bottom:2px solid #5f7a9d}
+.topo{border-bottom:1px solid var(--g);padding-bottom:16px}
+.refs video{border-color:#5f7a9d}
+/* apresentação simples: foto, nome e função */
+header{border:0;background:var(--c);border-radius:22px;padding:24px 14px 20px}header img{width:88px;height:88px;border:2px solid #efe8da}header p{text-transform:none;letter-spacing:0;font-size:12px;line-height:1.7;margin-top:6px}
+@media(min-width:901px){header{margin-bottom:10px}header+nav{border-radius:22px;padding-top:12px}}
+@media(max-width:700px){header{background:transparent;flex-direction:row;text-align:left;border-radius:0;padding:16px 0 12px;grid-column:auto;border-bottom:1px solid var(--g)}header img{width:60px;height:60px}header p{font-size:11px;margin-top:2px}}
+/* só o quadrado dele usa a paleta inteira: marinho de fundo, contorno azul claro, aro areia e dourado, função em dourado e areia */
+header{background:var(--c);border:2px solid #5f7a9d;padding-top:24px}
+header img{width:94px;height:94px;border:3px solid #efe8da;box-shadow:0 0 0 2px #d8b878}
+header h1{color:#fff;margin-top:4px}header p{font-size:12px;font-weight:600;line-height:1.8}header p span{white-space:nowrap;color:#efe8da}header p span:first-child{color:#d8b878}
+@media(max-width:700px){header{border-radius:18px;padding:16px 14px;margin-top:10px;gap:14px}header img{width:70px;height:70px}header h1{margin-top:0}header p{font-size:11.5px;line-height:1.6}}
 </style></head><body><div class="w">
 <header><img src="fotos/samuel.jpg" alt="Samuel"><div><h1>Samuel</h1><p><span>Videomaker · Editor</span><i> · </i><span>Social media · Gestão de Instagram</span></p></div></header><nav id="nav"></nav><section id="cal"></section><main id="m"></main></div><dialog id="dlg"></dialog>
-<script src="dados.js?v=1798835162"></script><script>
+<script src="dados.js?v=1798838087"></script><script>
 const DES={inicio:"M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6",pessoa:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 4-6 8-6s7 1 8 6",dupla:"M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c.8-4.4 3.5-5.5 7-5.5s6.2 1.1 7 5.5M16 4.5a3.5 3.5 0 010 6.5M18 14.8c2.3.6 3.6 2.2 4 5.2",filme:"M3 5h18v14H3zM7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4",pincel:"M20 4l-9 9M11 13l3 3M14 16c0 3-3 5-10 4 3-1 1-6 6-7M20 4l-6 12",ver:"M8 5l11 7-11 7z",baixar:"M12 4v11M7 11l5 5 5-5M5 20h14",copiar:"M9 9h11v11H9zM5 15H4V4h11v1",fechar:"M6 6l12 12M18 6L6 18",esq:"M15 5l-7 7 7 7",dir:"M9 5l7 7-7 7",seta:"M4 12h15M13 6l6 6-6 6",agenda:"M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M8 14h3v3H8z",certo:"M4 12l5 5L20 6",enviado:"M21 3L3 11l7 3 3 7zM10 14l5-5",tela:"M3 4h18v12H3zM12 16v4M8 20h8M10 8l5 2-5 2z",grafico:"M4 20h16M7 20v-7M12 20V5M17 20v-10"};
 const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${DES[n]}"/></svg>`;
 const semEmoji=s=>s.replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]|[\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}]/gu,"").replace(/[ \t]+$/gm,"");
@@ -138,7 +188,14 @@ const dias=(l,quem=true)=>{const cab=[["Data"],...(quem?[["Para quem"]]:[]),["Pr
 const videos=k=>tab([["Nº","n"],["Capa"],["Vídeo"],...(k?[]:[["Perfil","cli"]]),["Tipo","tp"],["Data","data"],["Situação","sit"],["Ações","ac",""]],
  V.map((v,i)=>[v,i]).filter(([v])=>!k||v.p===k).map(([v,i],n)=>[n+1,`<img class="mini" src="${capa(v)}" alt="" data-v="${i}">`,`<b>${$(v.t)}</b>`,...(k?[]:[P[v.p].nome]),v.tipo,`<span class="dt">${v.data.slice(0,5)}</span>`,situacao(v),
  `<button class="p" data-v="${i}">${ico("ver")}Ver</button>${v.leg?`<button class="s" data-c="${i}">${ico("copiar")}Legenda</button>`:""}${baixar(v)}`]),"","vids");
-const estilos=l=>tab([["Estilo"],["Quando usar"],["O que ficou definido"]],l.map(k=>{const e=DADOS.estilos[k];return[`<b>${e.titulo}</b>`,$(e.nota),`<ul style="text-align:left">${e.itens.map(i=>`<li>${$(i)}</li>`).join("")}</ul>`]}),"","blocos");
+let estiloSel="higor";
+const REGRAS=[[/legenda|palavra/i,"M4 6h16M4 11h10M4 16h13"],[/corte|cortar|cortes/i,"M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM8.5 8L20 18M8.5 16L20 6"],[/som|sonoro/i,"M4 10v4h4l5 4V6l-5 4zM17 9c1.5 1.5 1.5 4.500 0 6"],[/ilumina|escureci/i,"M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"],[/desenho|paleta|texto/i,"M20 4l-9 9M11 13l3 3M14 16c0 3-3 5-10 4 3-1 1-6 6-7"],[/efeito|clean|poluído/i,"M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"],[/vídeo|final|analisado/i,"M3 5h18v14H3zM10 9l5 3-5 3z"]];
+const desenho=t=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${(REGRAS.find(r=>r[0].test(t))||[0,DES.certo])[1]}"/></svg>`;
+const vitrine=k=>{const e=DADOS.estilos[k];return `<section class="est"><div class="est-topo"><img src="fotos/${P[k].foto}.jpg" alt=""><div><h3>${e.titulo}</h3><p>${$(e.nota)}</p></div></div>
+ ${(e.refs||[]).length?`<h4>Usados como exemplo</h4><div class="refs">${e.refs.map(x=>`<figure><video muted loop playsinline preload="none" poster="refs/${x[2]}.jpg" src="refs/${x[2]}.mp4"></video><figcaption>${x[1]?`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ${ico("seta")}</a>`:x[0]}</figcaption></figure>`).join("")}</div><small class="dica">Toque no vídeo para ligar o som.</small>`:""}
+ <h4>O que ficou definido</h4><ul class="regras">${e.itens.map(i=>`<li>${desenho(i)}<span>${$(i)}</span></li>`).join("")}</ul></section>`};
+const estilos=l=>{if(l.length===1)return vitrine(l[0]);const k=l.includes(estiloSel)?estiloSel:l[0];
+ return `<div class="escolha">${l.map(x=>`<button class="${x===k?"on":""}" data-estilo="${x}"><img src="fotos/${P[x].foto}.jpg" alt=""><span>${x==="parceria"?"Colaboração":P[x].nome}</span></button>`).join("")}</div>${vitrine(k)}`};
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const chave=(d,m,a)=>`${String(d).padStart(2,"0")}/${String(m+1).padStart(2,"0")}/${a}`;
 const ordem=s=>s.split("/").reverse().join("");
@@ -176,10 +233,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-mes],[data
  if(b.dataset.dia){sel=b.dataset.dia;calendario();return}
  mes=Math.min(FIM,Math.max(INI,mes+ +b.dataset.mes));
  calendario(+b.dataset.mes>0?"vai":"volta")});
+ const olho=window.IntersectionObserver?new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting})=>{if(isIntersecting)v.play().catch(()=>{});else{v.pause();v.muted=true}}),{threshold:.4}):null;
+const ligarRefs=()=>document.querySelectorAll(".refs video").forEach(v=>{olho?olho.observe(v):(v.autoplay=true,v.play().catch(()=>{}));v.onclick=()=>{const som=v.muted;document.querySelectorAll(".refs video").forEach(o=>o.muted=true);v.muted=!som;v.play().catch(()=>{})}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-estilo]");if(!b)return;estiloSel=b.dataset.estilo;m.innerHTML=`<h2>${ico("pincel")}Estilos de edição</h2>${estilos(K)}`;ligarRefs()});
+const clientes=()=>`<h2>${ico("dupla")}Meus clientes</h2><div class="cards">${K.filter(x=>x!=="parceria").map(x=>`<a class="card" href="#${x}"><div class="cab"><img src="fotos/${P[x].foto}.jpg" alt=""><div><b>${P[x].nome}</b>${selo(P[x])}</div></div><p>${$(P[x].funcao)}</p><div class="pe"><span>${qt(x)} individua${qt(x)>1?"is":"l"} · ${qt("parceria")} em colaboração</span><button>Abrir ${ico("seta")}</button></div></a>`).join("")}</div>
+ <a class="colab" href="#parceria"><img src="fotos/parceria.jpg" alt="Uilis e Higor"><span><b>Vídeos em colaboração</b><small>Uilis + Higor · um vídeo só, publicado nos dois perfis · ${qt("parceria")} vídeos</small></span>${ico("seta")}</a>`;
 function ver(){
  const k=location.hash.slice(1),p=P[k];
  cal.className=k?"off":"";if(!k)calendario();
- nav.innerHTML=[["","Início","inicio"],...K.map(x=>[x,x==="parceria"?"Colaboração":P[x].nome,x==="parceria"?"dupla":"pessoa"]),["videos","Vídeos","filme"],["estilos","Estilos","pincel"]].map(([h,n,d])=>`<a href="#${h}" class="${h===k?"on":""}">${ico(d)}${n}</a>`).join("");
+ nav.innerHTML=[["","Início","inicio"],["clientes","Clientes","dupla"],["videos","Vídeos","filme"],["estilos","Estilos","pincel"]].map(([a,n,d])=>`<a href="#${a}" class="${a===k||(a==="clientes"&&p)?"on":""}">${ico(d)}${n}</a>`).join("");
  if(p){
   let h=`<div class="topo">${k==="parceria"?'<img class="oficial" src="fotos/parceria.jpg" alt="Uilis e Higor">':`<img src="fotos/${p.foto}.jpg" alt="">`}<div><h1>${p.nome}</h1><p>${$(p.sobre)}</p>${selo(p)}</div></div>`;
   h+=`<div class="avisos"><div class="aviso"><b>Minha função</b>${$(p.funcao)}</div>${p.obs?`<div class="aviso"><b>Observação</b>${$(p.obs)}</div>`:""}</div>`;
@@ -189,13 +251,14 @@ function ver(){
   if(f)h+=`<h2>${ico("ver")}<span>${f.titulo} <span style="white-space:nowrap">· ${f.data.slice(0,5)}</span></span></h2><div class="fb"><video controls preload="none" playsinline poster="${f.capa}" src="${f.video}"></video><div>${f.frases.map(x=>`<blockquote>“${$(x)}”</blockquote>`).join("")}<small>Trechos transcritos do vídeo.</small></div></div>`;
   h+=`<h2>${ico("pincel")}Estilo de edição</h2>${estilos([k])}`;
   m.innerHTML=h;
- }else if(k==="videos")m.innerHTML=`<h2>${ico("filme")}Todos os vídeos (${V.length})</h2>${videos()}`;
+ }else if(k==="clientes")m.innerHTML=clientes();
+ else if(k==="videos")m.innerHTML=`<h2>${ico("filme")}Todos os vídeos (${V.length})</h2>${videos()}`;
  else if(k==="estilos")m.innerHTML=`<h2>${ico("pincel")}Estilos de edição</h2>${estilos(K)}`;
  else m.innerHTML=`<div class="kpi">${[[V.length,"vídeos","filme"],[V.filter(v=>v.sit.startsWith("Postado")).length,"já postados","enviado"],[new Set(DADOS.dias.map(d=>d.data)).size,"dias trabalhados","agenda"],[K.filter(x=>x!=="parceria").length,"perfis","dupla"]].map(([n,t,d])=>`<div>${ico(d)}<span><b>${n}</b>${t}</span></div>`).join("")}</div>
- <h2>${ico("dupla")}Perfis</h2><div class="cards">${K.filter(x=>x!=="parceria").map(x=>`<a class="card" href="#${x}"><div class="cab"><img src="fotos/${P[x].foto}.jpg" alt=""><div><b>${P[x].nome}</b>${selo(P[x])}</div></div><p>${$(P[x].funcao)}</p><div class="pe"><span>${qt(x)} individua${qt(x)>1?"is":"l"} · ${qt("parceria")} em colaboração</span><button>Abrir ${ico("seta")}</button></div></a>`).join("")}</div>
- <a class="colab" href="#parceria"><img src="fotos/parceria.jpg" alt="Uilis e Higor"><span><b>Vídeos em colaboração</b><small>Uilis + Higor · um vídeo só, publicado nos dois perfis · ${qt("parceria")} vídeos</small></span>${ico("seta")}</a>
+ ${clientes()}
  <h2>${ico("grafico")}Controle de produção</h2>${dias(DADOS.dias)}<p style="margin-top:12px"><small>Atualizado em ${DADOS.atualizado}</small></p>`;
  scrollTo(0,0);
+ ligarRefs();
 }
 function copiar(b,i){const t=V[i].leg,o=b.innerHTML,ok=()=>{b.innerHTML=ico("certo")+"Copiada";setTimeout(()=>b.innerHTML=o,1500)};
  const velho=()=>{const a=document.createElement("textarea");a.value=t;(dlg.open?dlg:document.body).appendChild(a);a.select();document.execCommand("copy");a.remove();ok()};
@@ -204,6 +267,6 @@ function abrir(i){const v=V[i];dlg.innerHTML=`<div class="barra"><h3>${$(v.t)}</
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-c],[data-x]");if(!b)return;
  if("v"in b.dataset)abrir(+b.dataset.v);else if("c"in b.dataset)copiar(b,+b.dataset.c);else dlg.close()});
 dlg.addEventListener("close",()=>dlg.innerHTML="");
-document.addEventListener("loadedmetadata",e=>{const v=e.target;if(!v.videoWidth)return;const p=v.videoWidth/v.videoHeight;v.style.aspectRatio=p;if(dlg.contains(v))v.style.width=`min(100%,${66*p}vh)`},true);
+document.addEventListener("loadedmetadata",e=>{const v=e.target;if(!v.videoWidth||v.closest(".refs"))return;const p=v.videoWidth/v.videoHeight;v.style.aspectRatio=p;if(dlg.contains(v))v.style.width=`min(100%,${66*p}vh)`},true);
 addEventListener("hashchange",ver);ver();
-</script><script>(function(){var V="1798835162";function c(){fetch("versao.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(/^\d+$/.test(n)&&n!==V&&location.search!=="?v="+n)location.replace("?v="+n+location.hash)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){document.hidden||c()})})()</script></body></html>
+</script><script>(function(){var V="1798838087";function c(){fetch("versao.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(/^\d+$/.test(n)&&n!==V&&location.search!=="?v="+n)location.replace("?v="+n+location.hash)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){document.hidden||c()})})()</script></body></html>
