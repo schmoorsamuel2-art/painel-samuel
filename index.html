@@ -74,8 +74,8 @@ dialog::backdrop{background:#000c}dialog video{display:block;width:100%;max-heig
 .virar{width:100%;margin-top:10px}
 .dia{margin-top:12px;border-top:1px solid var(--g);padding-top:12px}.dia h3{color:var(--o);margin-bottom:8px}
 .item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--g)}.item>div{flex:1;min-width:0}.item .mini{width:36px;height:52px}
-.virada{position:fixed;inset:0;z-index:20;pointer-events:none;background:#07120ce6;animation:some 3.4s ease forwards}
-.virada svg{position:absolute;inset:0;margin:auto;width:min(340px,92vw);height:min(560px,90vh);overflow:visible}
+.virada{position:fixed;right:12px;bottom:12px;z-index:20;pointer-events:none;width:min(132px,34vw);background:#0c1d13e6;border:1px solid var(--g);border-radius:14px;animation:some 3.4s ease forwards}
+.virada svg{display:block;width:100%;height:auto;overflow:hidden}
 .ig{transform-origin:160px 420px;animation:gira .5s .3s cubic-bezier(.4,1.6,.5,1) forwards,sai .3s 1s forwards}
 .fog{opacity:0;animation:voa 1.1s .85s cubic-bezier(.55,0,.75,.6) forwards}
 .fogo{transform-origin:160px 372px;animation:chama .12s infinite alternate}
@@ -89,10 +89,18 @@ dialog::backdrop{background:#000c}dialog video{display:block;width:100%;max-heig
 @keyframes some{0%{opacity:0}6%,88%{opacity:1}100%{opacity:0}}
 @media(max-width:700px){.cbox{padding:9px}.cgrid{gap:3px}.cgrid button{min-height:44px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.cgrid{animation:none!important}}
+.reu{display:flex;align-items:center;gap:12px;margin:10px 0;padding:12px 14px;border:1px dashed var(--o);border-radius:12px;background:#e8c25a12}
+.reu:hover{background:#e8c25a24}.reu svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--o);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.reu span{flex:1}.reu b{display:block;color:var(--o)}.reu i{font-style:normal;color:var(--o);font-size:20px}
+.passo{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--o);color:var(--o);display:flex;align-items:center;justify-content:center;font-size:13px}
+.num{font:600 22px Bahnschrift,sans-serif;color:var(--o)}h4{margin:14px 0 2px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--m)}
+.hist{margin-top:12px}.hist>div{display:flex;gap:8px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+.hist button{flex:none;background:#0c1d13;color:var(--m);border:1px solid var(--g);text-align:left;font-weight:400;font-size:12px}.hist button b{display:block;color:var(--o);font-size:14px}.hist button.on{border-color:var(--o)}
+.cgrid button.hoje{border:2px dashed var(--t)}
 </style></head><body><div class="w">
 <header><img src="fotos/samuel.jpg" alt="Samuel"><div><h1>Samuel</h1><p>Videomaker · Editor · Social media · Gestão de Instagram</p></div></header><section id="cal"></section>
 <nav id="nav"></nav><main id="m"></main></div><dialog id="dlg"></dialog>
-<script src="dados.js?v=1798762406"></script><script>
+<script src="dados.js?v=1798762664"></script><script>
 const $=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const P=DADOS.perfis,K=Object.keys(P),V=DADOS.videos;
 const qt=k=>V.filter(v=>v.p===k).length;
@@ -111,19 +119,32 @@ const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agos
 const chave=(d,m,a)=>`${String(d).padStart(2,"0")}/${String(m+1).padStart(2,"0")}/${a}`;
 const ordem=s=>s.split("/").reverse().join("");
 const ultimo=DADOS.dias.map(d=>d.data).sort((a,b)=>ordem(a).localeCompare(ordem(b))).pop();
-let sel=ultimo, mes=+ultimo.slice(6)*12+(+ultimo.slice(3,5)-1);
-const INI=2026*12+11, FIM=2027*12+11;
+const HOJE=new Date(), hoje=chave(HOJE.getDate(),HOJE.getMonth(),HOJE.getFullYear()), mesDe=k=>+k.slice(6)*12+(+k.slice(3,5)-1);
+let sel=hoje, mes=mesDe(hoje);
+const INI=2026*12+11, FIM=Math.max(2027*12+11,mes);
+const botaoReuniao=()=>`<a class="reu" href="${DADOS.reuniao.link}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8M10 8l5 2-5 2z"/></svg><span><b>Acessar a reunião</b><small>Apresentação usada em ${DADOS.reuniao.data.slice(0,5)}</small></span><i>→</i></a>`;
+const item=(n,t,s,extra="")=>`<div class="item"><span class="passo">${n}</span><div><b>${t}</b><br><small>${s}</small></div>${extra}</div>`;
+function diaDetalhe(){
+ const R=DADOS.reuniao,reu=sel===R.data,l=DADOS.dias.filter(x=>x.data===sel&&!(reu&&x.qtd===0)),vs=V.map((v,i)=>[v,i]).filter(([v])=>v.data===sel);
+ let n=0,h="";
+ if(reu)h+=item(++n,"Primeira reunião",$(R.quem))+botaoReuniao()+item(++n,"O que ficou combinado",$(R.combinado));
+ h+=l.map(x=>item(++n,P[x.para].nome,$(x.feito),`<span class="num">${x.qtd||""}</span>`)).join("");
+ if(vs.length)h+=`<h4>Vídeos do dia (${vs.length})</h4>`+vs.map(([v,i])=>`<div class="item"><img class="mini" src="${capa(v)}" alt="" data-v="${i}"><div><b>${$(v.t)}</b><br><small>${P[v.p].nome} · ${v.tipo}</small><br>${situacao(v)}</div><button data-v="${i}">▶ Ver</button></div>`).join("");
+ return `<div class="dia"><h3>${sel===hoje?"Hoje · ":""}Dia ${sel}</h3>${h||"<small>Nenhum trabalho registrado neste dia.</small>"}</div>`;
+}
+function historico(){
+ const m={};for(const d of DADOS.dias){const k=mesDe(d.data);(m[k]??={dias:new Set,v:0}).dias.add(d.data);m[k].v+=d.qtd}
+ return `<div class="hist"><small>Trabalhos já feitos (toque no mês)</small><div>${Object.keys(m).map(Number).sort((a,b)=>b-a).map(k=>`<button class="${k===mes?"on":""}" data-ir="${k}"><b>${MESES[k%12].slice(0,3)} ${Math.floor(k/12)}</b>${m[k].dias.size} dia${m[k].dias.size>1?"s":""} · ${m[k].v} vídeo${m[k].v>1?"s":""}</button>`).join("")}</div></div>`;
+}
 function calendario(anim=""){
  const a=Math.floor(mes/12),m=mes%12,ini=new Date(a,m,1).getDay(),n=new Date(a,m+1,0).getDate();
  let g=["dom","seg","ter","qua","qui","sex","sáb"].map(x=>`<span>${x}</span>`).join("")+"<span></span>".repeat(ini);
  for(let d=1;d<=n;d++){const k=chave(d,m,a),l=DADOS.dias.filter(x=>x.data===k),q=l.reduce((s,x)=>s+x.qtd,0);
-  g+=`<button class="${l.length?"f":""} ${k===sel?"sel":""}" data-dia="${k}">${d}${q?`<small>${q} víd.</small>`:""}</button>`}
+  g+=`<button class="${l.length?"f":""} ${k===sel?"sel":""} ${k===hoje?"hoje":""}" data-dia="${k}">${d}${q?`<small>${q} víd.</small>`:""}</button>`}
  let det="";
- if(+sel.slice(6)*12+(+sel.slice(3,5)-1)===mes){
-  const l=DADOS.dias.filter(x=>x.data===sel),vs=V.map((v,i)=>[v,i]).filter(([v])=>v.data===sel);
-  det=`<div class="dia"><h3>Dia ${sel}</h3>${l.length?l.map(x=>`<div class="item"><div><b>${P[x.para].nome}</b><br><small>${$(x.feito)}${x.para==="parceria"&&x.data===DADOS.reuniao.data?" · "+$(DADOS.reuniao.quem):""}</small></div><span class="q" style="font:600 22px Bahnschrift;color:var(--o)">${x.qtd||""}</span></div>`).join("")+vs.map(([v,i])=>`<div class="item"><img class="mini" src="${capa(v)}" alt="" data-v="${i}"><div><b>${$(v.t)}</b><br><small>${P[v.p].nome} · ${v.tipo}</small><br>${situacao(v)}</div><button data-v="${i}">▶ Ver</button></div>`).join(""):"<small>Nenhum trabalho registrado neste dia.</small>"}</div>`}
- else if(!DADOS.dias.some(x=>+x.data.slice(6)*12+(+x.data.slice(3,5)-1)===mes))det=`<div class="dia"><small>Ainda não há trabalho registrado em ${MESES[m]} de ${a}. Os dias vão acendendo conforme a produção.</small></div>`;
- cal.innerHTML=`<div class="cbox"><div class="ctop"><button data-mes="-1" ${mes<=INI?"disabled":""} aria-label="Mês anterior">◀</button><h2>${MESES[m]} ${a}</h2><button data-mes="1" ${mes>=FIM?"disabled":""} aria-label="Próximo mês">▶</button></div><div class="cgrid ${anim}">${g}</div>${a===2026?'<button class="virar" data-mes="1">🔑 Virar a chave para 2027</button>':""}${det}</div>`;
+ if(mesDe(sel)===mes)det=diaDetalhe();
+ else if(!DADOS.dias.some(x=>mesDe(x.data)===mes))det=`<div class="dia"><small>Ainda não há trabalho registrado em ${MESES[m]} de ${a}. Os dias vão acendendo conforme a produção.</small></div>`;
+ cal.innerHTML=`<div class="cbox"><div class="ctop"><button data-mes="-1" ${mes<=INI?"disabled":""} aria-label="Mês anterior">◀</button><h2>${MESES[m]} ${a}</h2><button data-mes="1" ${mes>=FIM?"disabled":""} aria-label="Próximo mês">▶</button></div><div class="cgrid ${anim}">${g}</div>${a===2026?'<button class="virar" data-mes="1">🔑 Virar a chave para 2027</button>':""}${historico()}${det}</div>`;
 }
 function cena(){
  const cores=["#e8c25a","#f6f3e8","#e83480","#7a52c8"];
@@ -136,7 +157,8 @@ function cena(){
  <g class="boom">${f}</g>
  <g class="ano"><text x="160" y="280" fill="#e8c25a" font-size="92" font-weight="700" font-family="Bahnschrift,sans-serif" text-anchor="middle">2027</text><text x="160" y="315" fill="#f6f3e8" font-size="14" text-anchor="middle" letter-spacing="4">A CHAVE VIROU</text></g></svg>`}
 function virada(){const d=document.createElement("div");d.className="virada";d.innerHTML=cena();document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-mes],[data-dia]");if(!b)return;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mes],[data-dia],[data-ir]");if(!b)return;
+ if(b.dataset.ir){mes=+b.dataset.ir;sel=DADOS.dias.filter(x=>mesDe(x.data)===mes).map(x=>x.data).sort().pop();calendario("volta");return}
  if(b.dataset.dia){sel=b.dataset.dia;calendario();return}
  const antes=Math.floor(mes/12);mes=Math.min(FIM,Math.max(INI,mes+ +b.dataset.mes));
  if(antes===2026&&mes>=2027*12)virada();calendario(+b.dataset.mes>0?"vai":"volta")});
@@ -149,7 +171,7 @@ function ver(){
   h+=`<div class="aviso"><b>Minha função:</b> ${$(p.funcao)}</div>`;
   if(p.obs)h+=`<div class="aviso"><b>Observação:</b> ${$(p.obs)}</div>`;
   h+=`<h2>Vídeos (${qt(k)})</h2>${videos(k)}<h2>Dias trabalhados</h2>${dias(DADOS.dias.filter(d=>d.para===k),false)}`;
-  if(k==="parceria"){const r=DADOS.reuniao;h+=`<h2>Primeira reunião · ${r.data.slice(0,5)}</h2><div class="aviso" style="margin:0 0 10px">${$(r.quem)}</div>${tab([["Tema"],["O que ficou acertado"]],r.acordos.map(a=>[`<b>${a[0]}</b>`,$(a[1])]))}`}
+  if(k==="parceria"){const r=DADOS.reuniao;h+=`<h2>Primeira reunião · ${r.data.slice(0,5)}</h2>${botaoReuniao()}<div class="aviso" style="margin:0 0 10px">${$(r.quem)}</div>${tab([["Tema"],["O que ficou acertado"]],r.acordos.map(a=>[`<b>${a[0]}</b>`,$(a[1])]))}`}
   const f=(DADOS.feedback||{})[k];
   if(f)h+=`<h2>${f.titulo} · ${f.data.slice(0,5)}</h2><div class="fb"><video controls preload="none" playsinline poster="${f.capa}" src="${f.video}"></video><div>${f.frases.map(x=>`<blockquote>“${$(x)}”</blockquote>`).join("")}<small>Trechos transcritos do vídeo.</small></div></div>`;
   h+=`<h2>Estilo de edição</h2>${estilos([k])}`;
