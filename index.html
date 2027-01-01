@@ -26,7 +26,7 @@ tr.tot td{background:var(--v)!important;font-weight:700}
 .dt{font:600 17px Bahnschrift,sans-serif;white-space:nowrap}.ac{white-space:nowrap;text-align:right}
 .mini{width:42px;height:60px;object-fit:cover;border-radius:5px;display:block;cursor:pointer}
 .av{width:38px;height:38px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;border:2px solid var(--o)}
-.selo{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:var(--v);white-space:nowrap}.selo.esp{background:#8a5a12}
+.selo{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:var(--v);white-space:nowrap}.selo.esp{background:#8a5a12}.selo.nao{background:#7a2f28}
 button{background:var(--o);color:var(--c);border:0;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
 button.s{background:transparent;color:var(--t);border:1px solid var(--g);margin-left:6px}
 .topo{display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap}.topo img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--o)}
@@ -55,6 +55,7 @@ dialog::backdrop{background:#000c}dialog video{display:block;width:100%;max-heig
  .vids td{display:block;width:auto!important;border:0;padding:0;text-align:left;background:none!important}.vids td::before{display:none}.vids td.n{display:none}
  .vids .mini{width:86px;height:122px}.vids td:nth-child(2){grid-column:1;grid-row:1/span 3}
  .vids td:nth-child(3){grid-column:2/-1;font-size:15px}.vids td.tp{grid-row:2;grid-column:2;color:var(--m)}.vids td.data{grid-row:2;grid-column:3}
+ .vids td.sit{grid-column:2/-1}
  .vids td.cli{grid-column:2/-1;grid-row:auto;font-size:12px;color:var(--o)}.vids td.ac{grid-column:2/-1;align-self:end;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}.vids button.s{margin:0}
 }
 </style></head><body><div class="w">
@@ -67,11 +68,12 @@ const qt=k=>V.filter(v=>v.p===k).length;
 const url=a=>encodeURI(a);
 const capa=v=>"capas/"+v.arq.split("/").pop().replace(".mp4",".jpg").replace(/ /g,"_");
 const selo=p=>`<span class="selo ${p.selo!=="Ativo"?"esp":""}">${p.selo}</span>`;
+const situacao=v=>`<span class="selo ${v.sit.startsWith("Postado")?"":v.sit==="Não postado"?"nao":"esp"}">${v.sit}</span>`;
 const tab=(cab,linhas,tot="",cls="")=>`<table class="${cls}"><thead><tr>${cab.map(c=>`<th class="${c[1]||""}">${c[0]}</th>`).join("")}</tr></thead><tbody>${linhas.map(l=>`<tr>${l.map((x,i)=>`<td class="${cab[i][1]||""}" data-l="${cab[i][2]??cab[i][0]}">${x}</td>`).join("")}</tr>`).join("")}${tot}</tbody></table>`;
 const dias=(l,quem=true)=>{const cab=[["Data"],...(quem?[["Para quem"]]:[]),["Produção"],["Vídeos","q"]];
  return tab(cab,l.map(d=>[`<span class="dt">${d.data.slice(0,5)}</span>`,...(quem?[P[d.para].nome]:[]),$(d.feito),d.qtd||"—"]),`<tr class="tot"><td colspan="${cab.length-1}" data-l="">Total</td><td class="q" data-l="Vídeos">${l.reduce((s,d)=>s+d.qtd,0)}</td></tr>`)};
-const videos=k=>tab([["Nº","n"],["Capa"],["Vídeo"],...(k?[]:[["Cliente","cli"]]),["Tipo","tp"],["Data","data"],["Ações","ac",""]],
- V.map((v,i)=>[v,i]).filter(([v])=>!k||v.p===k).map(([v,i],n)=>[n+1,`<img class="mini" src="${capa(v)}" alt="" data-v="${i}">`,`<b>${$(v.t)}</b>`,...(k?[]:[P[v.p].nome]),v.tipo,`<span class="dt">${v.data.slice(0,5)}</span>`,
+const videos=k=>tab([["Nº","n"],["Capa"],["Vídeo"],...(k?[]:[["Cliente","cli"]]),["Tipo","tp"],["Data","data"],["Situação","sit"],["Ações","ac",""]],
+ V.map((v,i)=>[v,i]).filter(([v])=>!k||v.p===k).map(([v,i],n)=>[n+1,`<img class="mini" src="${capa(v)}" alt="" data-v="${i}">`,`<b>${$(v.t)}</b>`,...(k?[]:[P[v.p].nome]),v.tipo,`<span class="dt">${v.data.slice(0,5)}</span>`,situacao(v),
  `<button data-v="${i}">▶ Ver</button>${v.leg?`<button class="s" data-c="${i}">Copiar legenda</button>`:""}`]),"","vids");
 const estilos=l=>tab([["Estilo"],["Quando usar"],["O que ficou definido"]],l.map(k=>{const e=DADOS.estilos[k];return[`<b>${e.titulo}</b>`,$(e.nota),`<ul style="text-align:left">${e.itens.map(i=>`<li>${$(i)}</li>`).join("")}</ul>`]}));
 function ver(){
@@ -89,7 +91,7 @@ function ver(){
   m.innerHTML=h;
  }else if(k==="videos")m.innerHTML=`<h2>Todos os vídeos (${V.length})</h2>${videos()}`;
  else if(k==="estilos")m.innerHTML=`<h2>Estilos de edição</h2>${estilos(K)}`;
- else m.innerHTML=`<div class="kpi">${[[V.length,"vídeos"],[V.filter(v=>v.tipo==="Reel").length,"reels"],[new Set(DADOS.dias.map(d=>d.data)).size,"dias trabalhados"],[K.length,"perfis"]].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join("")}</div>
+ else m.innerHTML=`<div class="kpi">${[[V.length,"vídeos"],[V.filter(v=>v.sit.startsWith("Postado")).length,"já postados"],[new Set(DADOS.dias.map(d=>d.data)).size,"dias trabalhados"],[K.length,"perfis"]].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join("")}</div>
  <h2>Clientes e parceiros</h2>${tab([["Cliente"],["Minha função"],["Situação"],["Vídeos","q"],["Ações","ac",""]],K.map(x=>[`<a href="#${x}"><img class="av" src="fotos/${P[x].foto}.jpg" alt=""><b>${P[x].nome}</b></a>`,P[x].funcao,selo(P[x]),qt(x),`<a href="#${x}"><button>Abrir →</button></a>`]))}
  <h2>Controle de produção</h2>${dias(DADOS.dias)}<p style="margin-top:12px"><small>Atualizado em ${DADOS.atualizado}</small></p>`;
  scrollTo(0,0);
