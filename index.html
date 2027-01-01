@@ -43,10 +43,10 @@ button.p{background:var(--o)}.bx svg.i{color:var(--o)}
 .avisos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
 .aviso{background:var(--c);border:1px solid var(--g);padding:14px 18px;border-radius:12px;font-size:14px}.aviso b{display:block;color:var(--o);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
 .fb{display:flex;gap:20px;flex-wrap:wrap;background:var(--c);border:1px solid var(--g);border-radius:14px;padding:16px}
-.fb video{width:260px;max-width:100%;margin:auto;border-radius:10px;background:#000}.fb>div{flex:1;min-width:220px}
+.fb video{width:260px;max-width:100%;height:auto;margin:auto;border:1px solid var(--v);border-radius:10px;align-self:flex-start}.fb>div{flex:1;min-width:220px}
 blockquote{border-left:3px solid var(--v);padding-left:12px;margin-bottom:14px;font-size:16px}small{color:var(--m)}li{margin:0 0 4px 18px}
 dialog{margin:auto;width:min(520px,100vw);max-height:100dvh;background:var(--c);color:var(--t);border:1px solid var(--v);border-radius:14px;padding:14px}
-dialog::backdrop{background:#000c}dialog video{display:block;width:100%;max-height:66vh;background:#000;border-radius:10px}
+dialog::backdrop{background:#000c}dialog video{display:block;margin:0 auto;width:min(100%,37vh);height:auto;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--v);border-radius:10px}
 .leg{white-space:pre-wrap;background:#111b30;border-radius:8px;padding:12px;margin:10px 0;font-size:14px;max-height:30vh;overflow:auto}
 dialog .bx{margin:0 0 0 8px}.barra{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.barra button{margin:0}
 #cal{margin-top:20px}#cal.off{display:none}
@@ -97,7 +97,7 @@ h4{margin:16px 0 2px;font-size:11px;letter-spacing:1px;text-transform:uppercase;
 @media(prefers-reduced-motion:reduce){.cgrid{animation:none!important}}
 </style></head><body><div class="w">
 <header><img src="fotos/samuel.jpg" alt="Samuel"><div><h1>Samuel</h1><p>Videomaker · Editor · Social media · Gestão de Instagram</p></div></header><nav id="nav"></nav><section id="cal"></section><main id="m"></main></div><dialog id="dlg"></dialog>
-<script src="dados.js?v=1798834660"></script><script>
+<script src="dados.js?v=1798834951"></script><script>
 const DES={inicio:"M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6",pessoa:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 4-6 8-6s7 1 8 6",dupla:"M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c.8-4.4 3.5-5.5 7-5.5s6.2 1.1 7 5.5M16 4.5a3.5 3.5 0 010 6.5M18 14.8c2.3.6 3.6 2.2 4 5.2",filme:"M3 5h18v14H3zM7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4",pincel:"M20 4l-9 9M11 13l3 3M14 16c0 3-3 5-10 4 3-1 1-6 6-7M20 4l-6 12",ver:"M8 5l11 7-11 7z",baixar:"M12 4v11M7 11l5 5 5-5M5 20h14",copiar:"M9 9h11v11H9zM5 15H4V4h11v1",fechar:"M6 6l12 12M18 6L6 18",esq:"M15 5l-7 7 7 7",dir:"M9 5l7 7-7 7",seta:"M4 12h15M13 6l6 6-6 6",agenda:"M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M8 14h3v3H8z",certo:"M4 12l5 5L20 6",enviado:"M21 3L3 11l7 3 3 7zM10 14l5-5",tela:"M3 4h18v12H3zM12 16v4M8 20h8M10 8l5 2-5 2z",grafico:"M4 20h16M7 20v-7M12 20V5M17 20v-10"};
 const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${DES[n]}"/></svg>`;
 const semEmoji=s=>s.replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]|[\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}]/gu,"").replace(/[ \t]+$/gm,"");
@@ -181,5 +181,6 @@ function abrir(i){const v=V[i];dlg.innerHTML=`<div class="barra"><h3>${$(v.t)}</
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-c],[data-x]");if(!b)return;
  if("v"in b.dataset)abrir(+b.dataset.v);else if("c"in b.dataset)copiar(b,+b.dataset.c);else dlg.close()});
 dlg.addEventListener("close",()=>dlg.innerHTML="");
+document.addEventListener("loadedmetadata",e=>{const v=e.target;if(!v.videoWidth)return;const p=v.videoWidth/v.videoHeight;v.style.aspectRatio=p;if(dlg.contains(v))v.style.width=`min(100%,${66*p}vh)`},true);
 addEventListener("hashchange",ver);ver();
-</script><script>(function(){var V="1798834660";function c(){fetch("versao.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(/^\d+$/.test(n)&&n!==V&&location.search!=="?v="+n)location.replace("?v="+n+location.hash)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){document.hidden||c()})})()</script></body></html>
+</script><script>(function(){var V="1798834951";function c(){fetch("versao.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(/^\d+$/.test(n)&&n!==V&&location.search!=="?v="+n)location.replace("?v="+n+location.hash)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){document.hidden||c()})})()</script></body></html>
