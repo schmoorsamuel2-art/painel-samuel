@@ -10,7 +10,7 @@ perfis:{
    obs:"Acordado que também serei filmmaker (ainda não começou na prática). Talvez eu cuide do Instagram, conforme a demanda e a definição do estilo. Na primeira reunião ficou falado que Higor vai me passar o acesso."},
  uilis:{nome:"Uilis Denardi",foto:"uilis",tipo:"Perfil individual",selo:"Não fechado",
    sobre:"CEO do Grupo Denardi · @uilisdenardi · mentalidade e negócios.",
-   funcao:"Se fechar: só editor de vídeo (o filmmaker de Uilis é Hudson)",
+   funcao:"Se fechar: só editor de vídeo (já tem filmmaker - Hudson)",
    obs:"Na reunião, contei que Higor me contratou também para o perfil individual, e Uilis pediu um vídeo teste. Enviei, ele disse que gostou, e eu sugeri postar: visualizou, não respondeu e não postou. Higor me contou que Uilis achou o vídeo muito poluído e que não se identificou com o estilo. Por enquanto, não fechamos o acordo."},
  parceria:{nome:"Uilis + Higor Laus",foto:"parceria",tipo:"Projeto de parceria",selo:"Ativo",
    sobre:"Conteúdo publicado em colaboração nos dois perfis. Lançamento a partir de 01/01/2027.",funcao:"Editor e estrategista",obs:""}
