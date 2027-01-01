@@ -84,23 +84,26 @@ dialog::backdrop{background:#000c}dialog video{display:block;width:100%;max-heig
 .hist{margin-top:12px}.hist>div{display:flex;gap:8px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
 .hist button{flex:none;background:#0c1d13;color:var(--m);border:1px solid var(--g);text-align:left;font-weight:400;font-size:12px}.hist button b{display:block;color:var(--o);font-size:14px}.hist button.on{border-color:var(--o)}
 .cgrid button.hoje{border:2px dashed var(--t)}
+.bx{display:inline-block;border:1px solid var(--o);color:var(--o);border-radius:6px;padding:7px 12px;font-weight:700;font-size:13px;margin-left:6px;vertical-align:middle}
+dialog .bx{margin:10px 0 0 6px}@media(max-width:700px){.bx{margin-left:0}}
 </style></head><body><div class="w">
 <header><img src="fotos/samuel.jpg" alt="Samuel"><div><h1>Samuel</h1><p>Videomaker · Editor · Social media · Gestão de Instagram</p></div></header><section id="cal"></section>
 <nav id="nav"></nav><main id="m"></main></div><dialog id="dlg"></dialog>
-<script src="dados.js?v=1798762848"></script><script>
+<script src="dados.js?v=1798763004"></script><script>
 const $=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const P=DADOS.perfis,K=Object.keys(P),V=DADOS.videos;
 const qt=k=>V.filter(v=>v.p===k).length;
 const url=a=>encodeURI(a);
 const capa=v=>"capas/"+v.arq.split("/").pop().replace(".mp4",".jpg").replace(/ /g,"_");
 const selo=p=>`<span class="selo ${p.selo!=="Ativo"?"esp":""}">${p.selo}</span>`;
+const baixar=v=>v.orig?`<a class="bx" href="${v.orig}" download>⬇ Baixar original</a>`:"";
 const situacao=v=>`<span class="selo ${v.sit.startsWith("Postado")?"":v.sit==="Não postado"?"nao":"esp"}">${v.sit}</span>`;
 const tab=(cab,linhas,tot="",cls="")=>`<table class="${cls}"><thead><tr>${cab.map(c=>`<th class="${c[1]||""}">${c[0]}</th>`).join("")}</tr></thead><tbody>${linhas.map(l=>`<tr>${l.map((x,i)=>`<td class="${cab[i][1]||""}" data-l="${cab[i][2]??cab[i][0]}">${x}</td>`).join("")}</tr>`).join("")}${tot}</tbody></table>`;
 const dias=(l,quem=true)=>{const cab=[["Data"],...(quem?[["Para quem"]]:[]),["Produção"],["Vídeos","q"]];
  return tab(cab,l.map(d=>[`<span class="dt">${d.data.slice(0,5)}</span>`,...(quem?[P[d.para].nome]:[]),$(d.feito),d.qtd||"—"]),`<tr class="tot"><td colspan="${cab.length-1}" data-l="">Total</td><td class="q" data-l="Vídeos">${l.reduce((s,d)=>s+d.qtd,0)}</td></tr>`)};
 const videos=k=>tab([["Nº","n"],["Capa"],["Vídeo"],...(k?[]:[["Cliente","cli"]]),["Tipo","tp"],["Data","data"],["Situação","sit"],["Ações","ac",""]],
  V.map((v,i)=>[v,i]).filter(([v])=>!k||v.p===k).map(([v,i],n)=>[n+1,`<img class="mini" src="${capa(v)}" alt="" data-v="${i}">`,`<b>${$(v.t)}</b>`,...(k?[]:[P[v.p].nome]),v.tipo,`<span class="dt">${v.data.slice(0,5)}</span>`,situacao(v),
- `<button data-v="${i}">▶ Ver</button>${v.leg?`<button class="s" data-c="${i}">Copiar legenda</button>`:""}`]),"","vids");
+ `<button data-v="${i}">▶ Ver</button>${v.leg?`<button class="s" data-c="${i}">Copiar legenda</button>`:""}${baixar(v)}`]),"","vids");
 const estilos=l=>tab([["Estilo"],["Quando usar"],["O que ficou definido"]],l.map(k=>{const e=DADOS.estilos[k];return[`<b>${e.titulo}</b>`,$(e.nota),`<ul style="text-align:left">${e.itens.map(i=>`<li>${$(i)}</li>`).join("")}</ul>`]}));
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const chave=(d,m,a)=>`${String(d).padStart(2,"0")}/${String(m+1).padStart(2,"0")}/${a}`;
@@ -162,9 +165,9 @@ function ver(){
 function copiar(b,i){const t=V[i].leg,o=b.textContent,ok=()=>{b.textContent="Copiada ✓";setTimeout(()=>b.textContent=o,1500)};
  const velho=()=>{const a=document.createElement("textarea");a.value=t;(dlg.open?dlg:document.body).appendChild(a);a.select();document.execCommand("copy");a.remove();ok()};
  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,velho):velho()}
-function abrir(i){const v=V[i];dlg.innerHTML=`<div class="barra"><h3>${$(v.t)}</h3><button class="s" data-x>Fechar</button></div><video controls autoplay playsinline poster="${capa(v)}" src="${url(v.arq)}"></video>${v.leg?`<div class="leg">${$(v.leg)}</div><button data-c="${i}">Copiar legenda</button>`:`<p style="margin-top:10px"><small>Stories não leva legenda.</small></p>`}`;dlg.showModal()}
+function abrir(i){const v=V[i];dlg.innerHTML=`<div class="barra"><h3>${$(v.t)}</h3><button class="s" data-x>Fechar</button></div><video controls autoplay playsinline poster="${capa(v)}" src="${url(v.arq)}"></video>${v.leg?`<div class="leg">${$(v.leg)}</div><button data-c="${i}">Copiar legenda</button>`:`<p style="margin-top:10px"><small>Stories não leva legenda.</small></p>`}${baixar(v)}`;dlg.showModal()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-c],[data-x]");if(!b)return;
  if("v"in b.dataset)abrir(+b.dataset.v);else if("c"in b.dataset)copiar(b,+b.dataset.c);else dlg.close()});
 dlg.addEventListener("close",()=>dlg.innerHTML="");
 addEventListener("hashchange",ver);ver();
-</script><script>(function(){var V="1798762848";function c(){fetch("versao.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(/^\d+$/.test(n)&&n!==V&&location.search!=="?v="+n)location.replace("?v="+n+location.hash)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){document.hidden||c()})})()</script></body></html>
+</script><script>(function(){var V="1798763004";function c(){fetch("versao.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(/^\d+$/.test(n)&&n!==V&&location.search!=="?v="+n)location.replace("?v="+n+location.hash)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){document.hidden||c()})})()</script></body></html>
