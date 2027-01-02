@@ -44,6 +44,7 @@ estilos:{
 higor:{refs:[["Perfil dele · caixinha","https://www.instagram.com/higorlaus.agro/","higor-calor"], ["Perfil dele · clones","https://www.instagram.com/higorlaus.agro/","higor-clones"], ["Reel do estilo Higor", "https://www.instagram.com/reel/DhO-Qs6tUfT/", "higor"], ["Referência da legenda", "https://www.instagram.com/reel/DhVb2octzc9/", "legenda"]],titulo:"Estilo Higor Laus",nota:"Aplicado quando o pedido é \"estilo Igor\".",itens:[
   "Edição simples e bem feita. Poucas palavras grandes.",
   "Legenda branca, palavra por palavra, palavra importante maior, sombra leve.",
+  "Preferência do Higor (02/01): sair do amarelo como cor predominante. Daqui para frente, foco na legenda branca.",
   "Gancho em preto e branco só nos cortes, nunca no vídeo completo.",
   "Poucos efeitos sonoros e transições suaves.",
   "Iluminação original, sem filtro por conta própria.",
