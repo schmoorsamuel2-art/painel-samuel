@@ -10,7 +10,7 @@ function bloco(){
  const reels=vs.filter(x=>x.v.tipo!=="p"), meus=reels.filter(x=>MEUS[x.c]), parc=reels.filter(x=>!MEUS[x.c]&&x.v.dono!=="higorlaus.agro"), outros=reels.filter(x=>!MEUS[x.c]&&x.v.dono==="higorlaus.agro");
  const linha=(nome,l)=>[`<b>${nome}</b>`,n(l.length),n(meio(l.map(x=>x.views))),n(meio(l.map(x=>x.cur))),n(meio(l.map(x=>x.com)))];
  const dias=Object.keys(A.seguidores).sort(),g=A.seguidores[dias.at(-1)]-A.seguidores["2026-12-29"];
- const kpi=[[(g>0?"+":"")+n(g),"seguidores desde 30/12","grafico"],[V.filter(v=>v.p!=="uilis").length,"vídeos produzidos para ele","filme"],[meus.length,"meus no perfil","enviado"],[vs.length,"publicações no perfil","ver"]];
+ const kpi=[[(g>0?"+":"")+n(g),"seguidores desde 30/12","grafico"],[V.filter(v=>v.p==="higor"||(v.p==="parceria"&&v.sit==="Postado")).length,"vídeos produzidos para ele","filme"],[meus.length,"meus no perfil","enviado"],[vs.length,"publicações no perfil","ver"]];
  return `<section id="balanco"><h2>${ico("grafico")}Balanço do mês · 30/12 a 31/01</h2>
  <div class="kpi">${kpi.map(([a,t,d])=>`<div>${ico(d)}<span><b>${a}</b>${t}</span></div>`).join("")}</div>
  <h2>${ico("filme")}Meus vídeos × os outros</h2>
