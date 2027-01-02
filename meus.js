@@ -1,0 +1,1 @@
+window.MEUS={"DhnHvqGR2h3": "Ano Novo 2027"};
